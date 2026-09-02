@@ -1,0 +1,130 @@
+ 341:     : `${selectedBusinessTypeTitle} background`;
+ 342:   const selectedBusinessDescription = selectedBusinessType === 'private-company' || selectedBusinessType === 'npo'
+ 343:     ? 'Confirm the structure of your private company so we can recommend the right banking solution.'
+ 344:     : selectedBusinessType === 'close-corporation'
+ 345:       ? 'Confirm the structure of your close corporation so we can recommend the right banking solution.'
+ 346:       : selectedBusinessType === 'sole-proprietor'
+ 347:         ? 'Confirm the structure of your owner account so we can recommend the right banking solution.'
+ 348:         : 'Confirm your business structure so we can recommend the right banking solution.';
+ 349:   const [selectedIdentificationType, setSelectedIdentificationType] = useState<'id' | 'passport' | null>(null);
+ 350:   const [selectedPersonalIdentificationType, setSelectedPersonalIdentificationType] = useState<'id' | 'passport' | null>('id');
+ 351:   const [personalAccountType, setPersonalAccountType] = useState<'becha' | 'nala'>('becha');
+ 352:   const rightSideBackground = personalAccountType === 'nala' ? nalaBackground : bechaBackground;
+ 353:   const [onboardingFlowType, setOnboardingFlowType] = useState<'personal' | 'business' | null>(null);
+ 354:   const [ownerIDNumber, setOwnerIDNumber] = useState('');
+ 355:   const [ownerIDProofFiles, setOwnerIDProofFiles] = useState<File[]>([]);
+ 356:   const [ownerIDProofFileNames, setOwnerIDProofFileNames] = useState<string[]>([]);
+ 357:   const [passportNumber, setPassportNumber] = useState('');
+ 358:   const [passportProofFiles, setPassportProofFiles] = useState<File[]>([]);
+ 359:   const [passportProofFileNames, setPassportProofFileNames] = useState<string[]>([]);
+ 360:   const [visaFiles, setVisaFiles] = useState<File[]>([]);
+ 361:   const [visaFileNames, setVisaFileNames] = useState<string[]>([]);
+ 362:   const [permitFiles, setPermitFiles] = useState<File[]>([]);
+ 363:   const [permitFileNames, setPermitFileNames] = useState<string[]>([]);
+ 364:   const [contactCellNumber, setContactCellNumber] = useState('');
+ 365:   const [contactCountryDialCode, setContactCountryDialCode] = useState('+27');
+ 366:   const [contactEmailAddress, setContactEmailAddress] = useState('');
+ 367:   const [contactPreference, setContactPreference] = useState<'sms' | 'email' | null>(null);
+ 368:   const [personalFullName, setPersonalFullName] = useState('');
+ 369:   const [personalDateOfBirth, setPersonalDateOfBirth] = useState('');
+ 370:   const [personalIncomeBracket, setPersonalIncomeBracket] = useState('');
+ 371:   const [personalSourceOfIncome, setPersonalSourceOfIncome] = useState('');
+ 372:   const [personalStreetAddress, setPersonalStreetAddress] = useState('');
+ 373:   const [personalCity, setPersonalCity] = useState('');
+ 374:   const [personalPostalCode, setPersonalPostalCode] = useState('');
+ 375:   const [personalCountry, setPersonalCountry] = useState('South Africa');
+ 376:   const [personalProofAddressFiles, setPersonalProofAddressFiles] = useState<File[]>([]);
+ 377:   const [personalProofAddressFileNames, setPersonalProofAddressFileNames] = useState<string[]>([]);
+ 378:   const [businessContactCountryDialCode, setBusinessContactCountryDialCode] = useState('+27');
+ 379:   const [loginUsername, setLoginUsername] = useState('');
+ 380:   const [loginPassword, setLoginPassword] = useState('');
+ 381:   const [loginConfirmPassword, setLoginConfirmPassword] = useState('');
+ 382:   const [showLoginPassword, setShowLoginPassword] = useState(false);
+ 383:   const [showLoginConfirmPassword, setShowLoginConfirmPassword] = useState(false);
+ 384:   const [fieldAlertMessage, setFieldAlertMessage] = useState('');
+ 385:   const [showFieldAlert, setShowFieldAlert] = useState(false);
+ 386:   const [directorFirstName, setDirectorFirstName] = useState('');
+ 387:   const [directorLastName, setDirectorLastName] = useState('');
+ 388:   const [directorIDNumber, setDirectorIDNumber] = useState('');
+ 389:   const [directorDOB, setDirectorDOB] = useState('');
+ 390:   const [directorPrefilledFromID, setDirectorPrefilledFromID] = useState(false);
+ 391:   const [personalPrefilledFromID, setPersonalPrefilledFromID] = useState(false);
+ 392:   const [directorTaxResidentIn, setDirectorTaxResidentIn] = useState('');
+ 393:   const [businessName, setBusinessName] = useState('');
+ 394:   const [businessTradingName, setBusinessTradingName] = useState('');
+ 395:   const [businessRegistrationNumber, setBusinessRegistrationNumber] = useState('');
+ 396:   const [businessVATNumber, setBusinessVATNumber] = useState('');
+ 397:   const [businessTaxNumber, setBusinessTaxNumber] = useState('');
+ 398:   const [businessIncomeTaxNumber, setBusinessIncomeTaxNumber] = useState('');
+ 399:   const [businessIndustry, setBusinessIndustry] = useState('');
+ 400:   const [businessTurnover, setBusinessTurnover] = useState('');
+ 401:   const [businessContactNumber, setBusinessContactNumber] = useState('');
+ 402:   const [businessContactEmail, setBusinessContactEmail] = useState('');
+ 403:   const [businessStreetAddress, setBusinessStreetAddress] = useState('');
+ 404:   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+ 405: 
+ 406:   const validateRequired = (fieldId: string, value: string, required = true) => {
+ 407:     if (!required) return;
+ 408:     const v = (value ?? '').toString().trim();
+ 409:     setFieldErrors((prev) => {
+ 410:       const next = { ...prev };
+ 411:       if (v === '') {
+ 412:         next[fieldId] = 'This field is mandatory';
+ 413:       } else {
+ 414:         delete next[fieldId];
+ 415:       }
+ 416:       return next;
+ 417:     });
+ 418:   };
+ 419: 
+ 420:   const handleFormBlurCapture = (e: React.FocusEvent) => {
+ 421:     const target = e.target as HTMLInputElement | HTMLSelectElement | null;
+ 422:     if (!target || !target.id) return;
+ 423:     const required = target.hasAttribute('required');
+ 424:     const value = (target as HTMLInputElement).value ?? '';
+ 425:     validateRequired(target.id, value, required);
+ 426:   };
+ 427:   const renderMissingFields = (items: string[]) => {
+ 428:     if (!items || items.length === 0) return null;
+ 429:     return (
+ 430:       <div className="mt-4 mb-4 rounded-md border border-rose-100 bg-rose-50 p-3 text-sm text-rose-700">
+ 431:         <p className="font-medium">Missing required fields:</p>
+ 432:         <ul className="mt-2 list-disc pl-5">
+ 433:           {items.map((it) => (
+ 434:             <li key={it}>{it} — this field is mandatory</li>
+ 435:           ))}
+ 436:         </ul>
+ 437:       </div>
+ 438:     );
+ 439:   };
+ 440: 
+ 441:   const renderWarningText = (message: string) => (
+ 442:     <p className="mt-2 flex items-start gap-2 text-sm text-rose-600" role="alert">
+ 443:       <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-rose-100 text-rose-700">!</span>
+ 444:       <span>{message}</span>
+ 445:     </p>
+ 446:   );
+ 447: 
+ 448:   const renderTooltip = (text: string) => (
+ 449:     <div className="group relative inline-block">
+ 450:       <svg className="h-4 w-4 text-slate-400 cursor-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+ 451:         <circle cx="12" cy="12" r="9" />
+ 452:         <path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2 2-2 3.5" />
+ 453:         <path d="M12 17h.01" />
+ 454:       </svg>
+ 455:       <div className="invisible group-hover:visible absolute z-50 bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 text-sm text-slate-700 bg-white border border-slate-200 rounded-md max-w-[85vw] sm:max-w-xs shadow-sm break-words">
+ 456:         {text}
+ 457:         <div className="absolute left-1/2 transform -translate-x-1/2 -bottom-2 w-3 h-3 bg-white border border-slate-200 rotate-45" />
+ 458:       </div>
+ 459:     </div>
+ 460:   );
+ 461: 
+ 462:   const renderMissingFieldAlert = () => (
+ 463:     showFieldAlert ? (
+ 464:       <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
+ 465:         <div className="w-full max-w-md rounded-[20px] bg-white p-6 shadow-2xl">
+ 466:           <div className="flex items-start justify-between gap-4">
+ 467:             <div>
+ 468:               <h2 className="text-xl font-semibold text-slate-950">Missing information</h2>
+ 469:               <p className="mt-2 text-sm text-slate-600">Please complete the required field before continuing.</p>
+ 470:             </div>

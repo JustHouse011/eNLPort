@@ -1,0 +1,388 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #F8F9FA;
+  --foreground: #636363;
+  --card: #ffffff;
+  --card-foreground: #636363;
+  --popover: #ffffff;
+  --popover-foreground: #636363;
+  --primary: #662E91;
+  --primary-foreground: #ffffff;
+  --secondary: #B698C5;
+  --secondary-foreground: #ffffff;
+  --muted: #F0EAF4;
+  --muted-foreground: #8B8B8B;
+  --accent: #F0EAF4;
+  --accent-foreground: #662E91;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #E5E7EB;
+  --input: transparent;
+  --input-background: #F8F9FA;
+  --switch-background: #cbced4;
+  --font-weight-medium: 200;
+  --font-weight-normal: 200;
+  --ring: #B698C5;
+  --chart-1: #662E91;
+  --chart-2: #B698C5;
+  --chart-3: #22c55e;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #636363;
+  --sidebar-primary: #662E91;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #F0EAF4;
+  --sidebar-accent-foreground: #662E91;
+  --sidebar-border: #E5E7EB;
+  --sidebar-ring: #B698C5;
+}
+
+.dark {
+  --background: #071226;
+  --foreground: #ffffff;
+  --card: #0f1a3a;
+  --card-foreground: #ffffff;
+  --popover: #11204a;
+  --popover-foreground: #ffffff;
+  --primary: #7c86ff;
+  --primary-foreground: #ffffff;
+  --secondary: #8f9be6;
+  --secondary-foreground: #ffffff;
+  --muted: #0b1f45;
+  --muted-foreground: #c7d2ff;
+  --accent: #33457f;
+  --accent-foreground: #ffffff;
+  --destructive: #f97316;
+  --destructive-foreground: #ffffff;
+  --border: #243764;
+  --input: #0b1f45;
+  --ring: #7c86ff;
+  --font-weight-medium: 400;
+  --font-weight-normal: 400;
+  --chart-1: #7c86ff;
+  --chart-2: #8f9be6;
+  --chart-3: #22c55e;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+  --sidebar: #0d1940;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #7c86ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #11204a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #243764;
+  --sidebar-ring: #7c86ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  body,
+  body * {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 200 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  label,
+  button,
+  input,
+  textarea,
+  select,
+  option,
+  p,
+  span,
+  div {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 200;
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: 200;
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: 200;
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: 200;
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Dark mode overrides for existing hard-coded utility classes */
+.dark .bg-white {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+.dark [class*="bg-white/"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: var(--card-foreground) !important;
+}
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-slate-200,
+.dark .bg-slate-300,
+.dark .bg-slate-400,
+.dark .bg-slate-500,
+.dark .bg-slate-600,
+.dark .bg-slate-700,
+.dark .bg-slate-800,
+.dark .bg-slate-900,
+.dark .bg-gray-50,
+.dark .bg-gray-100,
+.dark .bg-gray-200,
+.dark .bg-gray-300,
+.dark [class*="bg-slate-"],
+.dark [class*="bg-gray-"],
+.dark .bg-[#F8F9FA],
+.dark [class*="bg-[#F8F9FA]"],
+.dark .bg-[#F4EBFC],
+.dark .bg-[#F8FAFC],
+.dark .bg-[#F8F5FF],
+.dark .bg-[#EDE9FE],
+.dark .bg-[#F0E9FF],
+.dark .bg-[#EAE5FF],
+.dark .bg-[#F6EEFF],
+.dark .bg-[#EEF2FF],
+.dark .bg-[#F5F3FF],
+.dark .bg-[#FAF5FF],
+.dark .bg-violet-50,
+.dark .bg-violet-100,
+.dark .bg-violet-200 {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+.dark .text-[#636363],
+.dark .text-[#662E91],
+.dark .text-[#8B8B8B],
+.dark .text-[#6B7280],
+.dark .text-[#9CA3AF],
+.dark .text-[#B698C5],
+.dark .text-gray-400,
+.dark .text-gray-500,
+.dark .text-gray-600,
+.dark .text-gray-700,
+.dark .text-gray-800,
+.dark .text-gray-900,
+.dark .text-slate-400,
+.dark .text-slate-500,
+.dark .text-slate-600,
+.dark .text-slate-700,
+.dark .text-slate-800,
+.dark .text-slate-900 {
+  color: var(--foreground) !important;
+}
+.dark [class*="text-[#"],
+.dark [class*="text-gray-"],
+.dark [class*="text-slate-"],
+.dark [class*="text-stone-"],
+.dark [class*="text-neutral-"],
+.dark [class*="text-zinc-"] {
+  color: var(--foreground) !important;
+}
+.dark svg,
+.dark svg * {
+  color: var(--foreground) !important;
+  stroke: var(--foreground) !important;
+  fill: var(--foreground) !important;
+}
+.dark .border-[#E5E7EB],
+.dark .border-[#D1D5DB],
+.dark .border-[#B698C5],
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-[#EDE9FE],
+.dark .border-[#F0E9FF],
+.dark .border-[#EAE5FF],
+.dark .border-[#D1B2FF],
+.dark .border-[#F0EAF4] {
+  border-color: var(--border) !important;
+}
+.dark .border-[#F0EAF4] {
+  border-color: var(--border) !important;
+}
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-slate-200,
+.dark .bg-slate-300 {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-200:hover,
+.dark .hover\:bg-[#F0EAF4]:hover,
+.dark .hover\:bg-[#F4EBFC]:hover,
+.dark .hover\:bg-[#F6EEFF]:hover,
+.dark .hover\:bg-[#F5F3FF]:hover,
+.dark .hover\:bg-[#FAF5FF]:hover,
+.dark .hover\:bg-[#F8F9FA]:hover {
+  background-color: var(--card) !important;
+}
+.dark .hover\:bg-[#F0EAF4]:hover,
+.dark .bg-[#F0EAF4] {
+  background-color: var(--muted) !important;
+  color: var(--muted-foreground) !important;
+}
+.dark .bg-[#662E91] {
+  background-color: var(--primary) !important;
+}
+.dark .bg-[#B698C5] {
+  background-color: var(--secondary) !important;
+}
+.dark .text-[#B698C5] {
+  color: var(--secondary) !important;
+}
+.dark select {
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--card-foreground) !important;
+}
+.dark .file-drop {
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
+}
+.dark .file-drop:hover {
+  background-color: var(--card) !important;
+}
+.dark .file-drop-description,
+.dark .file-drop-description .title,
+.dark .file-drop-description .hint {
+  color: var(--card-foreground) !important;
+}
+
+/* Global form control styles for consistent dropdowns and file uploads */
+@layer base {
+  select {
+    @apply w-full rounded-[13px] border border-[#E5E7EB] bg-white px-4 py-4 text-slate-900 outline-none transition focus:border-[#6D28D9] focus:ring-2 focus:ring-[#E9D5FF];
+  }
+
+  .file-drop {
+    @apply flex cursor-pointer flex-col items-center justify-center gap-4 w-full rounded-[13px] border-2 border-dashed border-[#C4B5FD] bg-[#F8F5FF] p-10 text-center transition duration-300 hover:border-[#A78BFA] hover:bg-[#F5F3FF];
+  }
+
+  .file-drop:hover {
+    @apply border-[#A78BFA] bg-[#F5F3FF];
+  }
+
+  .file-drop svg {
+    @apply mx-auto h-10 w-10 text-[#7C3AED];
+  }
+
+  .file-drop .file-drop-description {
+    @apply space-y-2 text-sm text-slate-600;
+  }
+
+  .file-drop .file-drop-description .title {
+    @apply font-semibold text-slate-950;
+  }
+
+  .file-drop .file-drop-description .hint {
+    @apply text-xs text-slate-500;
+  }
+}
